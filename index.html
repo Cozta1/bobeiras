@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificação de Natal 🎄</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            /* Fundo Fofo (Degradê Rosa Suave para Lilás) */
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            color: #555;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.90); /* Branco levemente transparente */
+            padding: 30px;
+            border-radius: 30px;
+            /* Sombra rosa suave */
+            box-shadow: 0 10px 25px rgba(255, 105, 135, 0.3);
+            max-width: 90%;
+            width: 450px;
+            position: relative;
+            border: 2px solid #fff;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            /* Cor do título: Rosa escuro/Salmão */
+            color: #ff6b6b;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            color: #666;
+        }
+
+        .gif-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .intro-emoji {
+            width: 120px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 400px) {
+            .btn-container {
+                flex-direction: row;
+            }
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        /* Botão SIM: Rosa Fofo */
+        .btn-sim {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        
+        .btn-sim:hover {
+            background-color: #ff4757;
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        /* Botão NÃO: Branco com borda Rosa */
+        #btnNao {
+            background-color: #fff;
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+            position: relative;
+            transition: top 0.3s, left 0.3s;
+            white-space: nowrap;
+        }
+        
+        #btnNao:hover {
+            background-color: #ffe0e6;
+        }
+
+        .heart {
+            font-size: 3em;
+            color: #ff6b6b;
+            animation: pulse 1s infinite;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 1s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="telaIntro">
+        <span class="heart">❤️</span>
+        <h1>Oiii, Erica!</h1>
+        <p>Dezembro já começou!</p>
+        <p>E eu tenho uma dúvida importante...</p>
+        <button class="btn-sim" onclick="irParaPergunta()">Hmmmm, diga</button>
+    </div>
+
+    <div class="container hidden" id="telaPergunta">
+        <h1>Alerta de Dívida! 🚨</h1>
+        
+        <div class="gif-container">
+            <img src="gato_pensante.webp">
+        </div>
+        
+        <p style="font-size: 1.3em; color: #555;">
+            Tenho uma pergunta EXTREMAMENTE importante:
+        </p>
+        
+        <p style="font-size: 1.2em; color: #ff6b6b; font-weight: bold; padding: 0 10px;">
+            "Você vai me dar um Chocotone recheado caseiro de presente de natal, pra gente comer com um cafezinho?" ☕🍩
+        </p>
+
+        <div class="btn-container">
+            <button class="btn-sim" onclick="aceitou()">Com certeza, meu bem ❤️</button>
+            <button id="btnNao" onclick="foge()">Jamais!</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="telaFinal">
+        <h1>COMBINADO! 🎄</h1>
+        <div class="gif-container">
+             <img src="timido.webp" style="width: 150px;">
+        </div>
+        <p>A dívida foi registrada! ✅<br>Espero o chocotone e aquele cafezinho especial que vc prometeu!</p>
+    </div>
+
+    <script>
+        var contadorCliques = 0;
+
+        // LISTA DE FRASES DO BOTÃO NÃO
+        var frases = [
+            "Não?",
+            "Tem certeza?",
+            "Não vou fazer nada não", 
+            "É vc mesma que vai fazer", 
+            "Você não tá merecendo", 
+            "Pensa com carinho...",
+            "Olha o botão rosa ali!", /* Ajustei para 'rosa' */
+            "Para de teimosia",
+            "Sério mesmo?",
+            "É sua última chance",
+            "Mentira, não é a última",
+            "Você gosta de clicar aqui né?",
+            "Aceita logoooo!",
+            "Erro 404: 'Não' não encontrado",
+            "Não aceito não",
+            "Erro de sistema",
+            "Tente de novo",
+            "Opção inválida",
+            "Clica no Outro",
+            "Sério isso?",
+            "Botão quebrado",
+            "Nem pensar",
+            "Hoje não, pode parar",
+            "Acesso negado",
+            "Errou o botão",
+            "Tem certeza?",
+            "Pensa bem..."
+        ];
+
+        function irParaPergunta() {
+            document.getElementById('telaIntro').classList.add('hidden');
+            var tela2 = document.getElementById('telaPergunta');
+            tela2.classList.remove('hidden');
+            tela2.classList.add('fade-in');
+        }
+
+        function foge() {
+            var btnNao = document.getElementById("btnNao");
+            
+            btnNao.style.position = "fixed";
+
+            var larguraJanela = window.innerWidth;
+            var alturaJanela = window.innerHeight;
+            var maxX = larguraJanela - btnNao.offsetWidth - 25;
+            var maxY = alturaJanela - btnNao.offsetHeight - 25;
+
+            var aleatorioX = Math.floor(Math.random() * maxX);
+            var aleatorioY = Math.floor(Math.random() * maxY);
+
+            if(aleatorioX < 20) aleatorioX = 20;
+            if(aleatorioY < 20) aleatorioY = 20;
+
+            btnNao.style.left = aleatorioX + "px";
+            btnNao.style.top = aleatorioY + "px";
+
+            btnNao.innerText = frases[contadorCliques % frases.length];
+            contadorCliques++;
+            
+            // Ajuste da cor da borda para tons de rosa/vermelho
+            var vermelhoBase = 255;
+            var verdeAzul = 107 - (contadorCliques * 5); 
+            if (verdeAzul < 0) verdeAzul = 0;
+            
+            btnNao.style.borderColor = "rgb(" + vermelhoBase + ", " + verdeAzul + ", " + verdeAzul + ")";
+        }
+
+        function aceitou() {
+            document.getElementById('telaPergunta').classList.add('hidden');
+            var tela3 = document.getElementById('telaFinal');
+            tela3.classList.remove('hidden');
+            tela3.classList.add('fade-in');
+        }
+    </script>
+</body>
+</html>
